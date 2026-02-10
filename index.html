@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sajilo Sewa Mobile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #1e3c72; --secondary: #25D366; --accent: #ffcc00; --fancy: #e91e63; --bg: #f2f5f9; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Mukta', sans-serif; }
+        body { background-color: var(--bg); padding-bottom: 90px; }
+
+        /* App Bar */
+        .app-bar { background: var(--primary); color: white; padding: 25px 20px; text-align: center; border-radius: 0 0 25px 25px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .app-bar h1 { font-size: 1.8rem; letter-spacing: 1px; }
+
+        .container { padding: 15px; }
+
+        /* Main Section - Always Visible */
+        .section-box { background: white; border-radius: 20px; margin-bottom: 20px; padding: 15px; box-shadow: 0 3px 10px rgba(0,0,0,0.05); }
+        .section-title { font-weight: 800; color: var(--primary); font-size: 1.2rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+
+        /* Pricing Card (Visible) */
+        .price-chip-container { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .price-chip { background: #eef2f7; padding: 8px 12px; border-radius: 12px; font-size: 0.9rem; font-weight: 600; flex: 1; min-width: 140px; border: 1px solid #dce4ed; }
+        .price-chip span { color: #e67e22; float: right; font-weight: 800; }
+
+        /* Special Offer (Always Visible Promo) */
+        .collab-banner { background: linear-gradient(135deg, #fff 0%, #fff0f5 100%); border: 2px dashed var(--fancy); border-radius: 15px; padding: 15px; text-align: center; margin-bottom: 20px; }
+        .collab-banner b { color: var(--fancy); font-size: 1.1rem; }
+
+        /* Booking Button (Main Action) */
+        .booking-preview { background: var(--primary); color: white; padding: 20px; border-radius: 20px; text-align: center; cursor: pointer; transition: 0.3s; }
+        .booking-preview:active { transform: scale(0.98); }
+
+        /* Hidden Details Area */
+        .hidden-details { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; background: #fff; }
+        .hidden-details.show { max-height: 1200px; padding-top: 20px; }
+
+        /* Inputs */
+        input, select, textarea { width: 100%; padding: 14px; background: #f9f9f9; border: 1px solid #ddd; border-radius: 12px; margin-top: 8px; font-size: 1rem; }
+        label { font-weight: 600; font-size: 0.9rem; margin-top: 12px; display: block; color: #555; }
+
+        /* Action Buttons */
+        .btn-wa { background: var(--secondary); color: white; border: none; width: 100%; padding: 16px; border-radius: 12px; font-weight: 800; font-size: 1.1rem; margin-top: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-shop { background: var(--fancy); color: white; text-decoration: none; padding: 10px 20px; border-radius: 10px; display: inline-block; margin-top: 10px; font-weight: bold; }
+
+        /* Bottom Menu */
+        .bottom-menu { position: fixed; bottom: 0; width: 100%; background: white; display: grid; grid-template-columns: 1fr 1fr 1fr; padding: 12px; border-top: 1px solid #eee; text-align: center; box-shadow: 0 -5px 15px rgba(0,0,0,0.05); }
+        .menu-item { text-decoration: none; color: #666; font-size: 0.8rem; font-weight: 600; }
+        .menu-item i { font-size: 1.5rem; display: block; margin-bottom: 3px; }
+    </style>
+</head>
+<body>
+
+<div class="app-bar">
+    <h1>सजिलो सेवा</h1>
+    <p>दैजी • जडेपानी • महेन्द्रनगर</p>
+</div>
+
+<div class="container">
+
+    <div class="section-box">
+        <div class="section-title">💰 हाम्रो मुख्य सेवा र शुल्क</div>
+        <div class="price-chip-container">
+            <div class="price-chip">बजार डेलिभरी <span>रु १००</span></div>
+            <div class="price-chip">जडेपानी डेलिभरी <span>रु ५०</span></div>
+            <div class="price-chip">ग्यास डेलिभरी <span>रु ७०</span></div>
+            <div class="price-chip">प्राविधिक विजिट <span>रु २००</span></div>
+        </div>
+    </div>
+
+    <div class="collab-banner">
+        <b>🛍️ Asmi Fancy Store Offer</b>
+        <p>सजिलो सेवाका ग्राहकलाई <b>२०% सम्म छुट!</b></p>
+        <a href="https://a6774496-bot.github.io/asmifancy/" class="btn-shop">सपिङ गर्नुहोस्</a>
+    </div>
+
+    <div class="booking-preview" onclick="toggleBooking()">
+        <h2 id="btnText">👇 अर्डर फारम भर्न यहाँ थिच्नुहोस्</h2>
+        <p style="font-size: 0.9rem; opacity: 0.8;">डेलिभरी वा मर्मत सेवा बुक गर्न</p>
+        
+        <div id="bookingDetails" class="hidden-details">
+            <div style="text-align: left; background: white; color: #333; padding: 20px; border-radius: 15px;">
+                <form action="https://api.staticforms.xyz/submit" method="POST">
+                    <input type="hidden" name="accessKey" value="sf_a941ahehcfa09hnf6e1fckg3">
+                    <input type="hidden" name="replyTo" value="a6774496@gmail.com">
+                    
+                    <label>तपाईंको नाम:</label>
+                    <input type="text" name="name" id="n" placeholder="पुरा नाम" required>
+                    
+                    <label>फोन नम्बर:</label>
+                    <input type="tel" name="phone" id="p" placeholder="९८XXXXXXXX" required>
+                    
+                    <label>ठेगाना:</label>
+                    <input type="text" name="address" id="a" placeholder="जस्तै: जडेपानी, चोक नजिक" required>
+                    
+                    <label>कुन सेवा चाहिन्छ?</label>
+                    <select name="subject" id="s">
+                        <option value="Delivery">सामान डेलिभरी</option>
+                        <option value="Repair">प्राविधिक मर्मत</option>
+                        <option value="Gas">ग्यास सिलिन्डर</option>
+                    </select>
+
+                    <button type="button" onclick="sendWhatsApp()" class="btn-wa">💬 WhatsApp अर्डर पठाउनुहोस्</button>
+                    <button type="submit" style="background:#eee; border:none; width:100%; padding:12px; border-radius:10px; margin-top:10px; font-weight:bold;">📧 ईमेल पठाउनुहोस्</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-box" style="margin-top:20px;">
+        <div class="section-title">📖 हाम्रो बारेमा</div>
+        <p style="font-size: 0.95rem; color: #666;">हामी तपाईंको समय बचाउन र समस्या समाधान गर्न जडेपानी क्षेत्रमा सक्रिय छौं। एक कलमै सेवा लिनुहोस्।</p>
+    </div>
+
+</div>
+
+<div class="bottom-menu">
+    <a href="tel:9848488830" class="menu-item"><i>📞</i>कल गर्नुहोस्</a>
+    <a href="#" class="menu-item" style="color: var(--primary);"><i>🏠</i>होम</a>
+    <a href="https://wa.me/9848488830" class="menu-item"><i>💬</i>च्याट</a>
+</div>
+
+<script>
+    function toggleBooking() {
+        const details = document.getElementById('bookingDetails');
+        const btnText = document.getElementById('btnText');
+        details.classList.toggle('show');
+        
+        if(details.classList.contains('show')) {
+            btnText.innerText = "⬆️ फारम बन्द गर्नुहोस्";
+        } else {
+            btnText.innerText = "👇 अर्डर फारम भर्न यहाँ थिच्नुहोस्";
+        }
+    }
+
+    function sendWhatsApp() {
+        const n = document.getElementById('n').value;
+        const p = document.getElementById('p').value;
+        const a = document.getElementById('a').value;
+        const s = document.getElementById('s').value;
+        
+        if(!n || !p || !a) { alert("कृपया सबै विवरण भर्नुहोस्!"); return; }
+
+        const msg = `*नयाँ अर्डर - सजिलो सेवा*%0A*नाम:* ${n}%0A*फोन:* ${p}%0A*ठेगाना:* ${a}%0A*सेवा:* ${s}`;
+        window.open(`https://wa.me/9848488830?text=${msg}`, '_blank');
+    }
+</script>
+
+</body>
+</html>
